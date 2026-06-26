@@ -1,0 +1,39 @@
+
+{{#loggedin}}
+<div id="links">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 50" width="200" height="40">
+        <text x="10" y="35" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#333333">
+            Stitch<tspan fill="#4CAF50">Spring</tspan>
+        </text>
+
+        <line x1="12" y1="42" x2="190" y2="42" stroke="#4CAF50" stroke-width="3" stroke-dasharray="6, 4" />
+    </svg>
+    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" onclick="editProfile()">Profile</a>
+    <a href="#" onclick="showCart()">View Cart</a>
+</div>
+
+<div>
+    Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">logout</a>
+    <div class="cart" onclick="showCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <div id="cart-items">0</div>
+    </div>
+</div>
+{{/loggedin}}
+{{#loggedout}}
+<div id="links">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 50" width="200" height="40">
+        <text x="10" y="35" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#333333">
+            Stitch<tspan fill="#4CAF50">Spring</tspan>
+        </text>
+
+        <line x1="12" y1="42" x2="190" y2="42" stroke="#4CAF50" stroke-width="3" stroke-dasharray="6, 4" />
+    </svg>
+    <a href="#" onclick="loadHome()">Home</a>
+</div>
+
+<div>
+    <a href="#"  onclick="showLoginForm();return false;">login</a>
+</div>
+{{/loggedout}}
